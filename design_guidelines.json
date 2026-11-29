@@ -1,0 +1,151 @@
+{
+  "app_name": "Project Report Assistant",
+  "personality": "1 iOS-Native Clean",
+  "personality_one_liner": "A premium, trustworthy fintech SaaS experience that makes complex government project reporting feel effortless and structured.",
+  "color": {
+    "surface": "#F8F9FA",
+    "onSurface": "#111827",
+    "surfaceSecondary": "#FFFFFF",
+    "onSurfaceSecondary": "#111827",
+    "surfaceTertiary": "#F3F4F6",
+    "onSurfaceTertiary": "#374151",
+    "surfaceInverse": "#111827",
+    "onSurfaceInverse": "#FFFFFF",
+    "brand": "#0A2540",
+    "onBrand": "#FFFFFF",
+    "brandPrimary": "#0A2540",
+    "onBrandPrimary": "#FFFFFF",
+    "brandSecondary": "#0066FF",
+    "onBrandSecondary": "#FFFFFF",
+    "brandTertiary": "#00A389",
+    "onBrandTertiary": "#FFFFFF",
+    "success": "#10B981",
+    "onSuccess": "#FFFFFF",
+    "warning": "#F59E0B",
+    "onWarning": "#FFFFFF",
+    "error": "#EF4444",
+    "onError": "#FFFFFF",
+    "info": "#3B82F6",
+    "onInfo": "#FFFFFF",
+    "border": "#E5E7EB",
+    "borderStrong": "#D1D5DB",
+    "divider": "#E5E7EB",
+    "muted": "#6B7280"
+  },
+  "typography": {
+    "displayFontFamily": "Inter",
+    "textFontFamily": "Inter",
+    "scale": {
+      "sm": 12,
+      "base": 14,
+      "lg": 16,
+      "xl": 20,
+      "2xl": 24
+    }
+  },
+  "spacing": {
+    "rule": "Generous spacing. Do not crowd elements. Use padding to frame content in white cards.",
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "2xl": 32,
+    "3xl": 48
+  },
+  "radius_tokens": {
+    "sm": 6,
+    "md": 12,
+    "lg": 20,
+    "pill": 999
+  },
+  "shadow_tier": "1",
+  "navigation": "bottom_tabs",
+  "icon_set": "Feather",
+  "glassmorphism": {
+    "enabled": "true",
+    "do's": [
+      "Use for bottom tab bar and sticky headers.",
+      "Use for floating action buttons or sticky CTA containers."
+    ],
+    "dont's": [
+      "Do not use on wizard step cards or dense data entry forms."
+    ]
+  },
+  "platform_libraries": {
+    "glass": {
+      "ios": "expo-glass-effect",
+      "android": "expo-blur",
+      "low_end_android_fallback": "solid surfaceSecondary"
+    },
+    "image": "expo-image",
+    "blur": "expo-blur",
+    "bottom_sheet": "@gorhom/bottom-sheet",
+    "animation": "react-native-reanimated",
+    "gesture": "react-native-gesture-handler"
+  },
+  "screens": [
+    {
+      "name": "Dashboard",
+      "purpose": "Provides a high-level overview of progress, summary metrics, and immediate access to resume or start projects.",
+      "states": {
+        "loading": "Skeleton UI for summary cards and recent projects.",
+        "empty": "Illustration of a folder with a prominent 'Start First Project' button.",
+        "error": "Failed to load dashboard data. Retry button."
+      },
+      "layout": "Header with user profile and notification icon. A wallet-style top section with 4 split summary cards. Beneath, an action layer with 'Quick Start' button, followed by a list view of 'Recent Projects' with a subtle 'See All' chevron. Use a floating bottom tab for navigation. Wide screens use a sidebar instead of bottom tabs."
+    },
+    {
+      "name": "DPR_Wizard",
+      "purpose": "A guided, step-by-step data collection flow broken into 8 digestible steps to minimize fatigue.",
+      "states": {
+        "loading": "Spinner centered on screen while saving/loading step.",
+        "empty": "N/A - wizard is a structural form.",
+        "error": "Validation error text inline with the specific input field that failed."
+      },
+      "layout": "Full-screen view with a segmented progress tracker (train component) at the top. Form fields have labels above inputs. Primary 'Next/Save' button is sticky at the bottom inside KeyboardAvoidingView. Close (X) icon in top right to save and exit."
+    },
+    {
+      "name": "My_Projects",
+      "purpose": "A searchable, filterable repository of all drafted and completed project reports.",
+      "states": {
+        "loading": "List of skeleton cards.",
+        "empty": "Minimalist folder illustration + 'No projects created yet' + 'Start New Project' CTA.",
+        "error": "Error loading projects. Retry button."
+      },
+      "layout": "Sticky search bar and filter chips (All, Draft, Completed) at the top. Grid or list toggle. Cards display project name, date, and status pill."
+    },
+    {
+      "name": "Settings",
+      "purpose": "Manage app preferences including the crucial English/Marathi language toggle.",
+      "states": {
+        "loading": "Spinner.",
+        "empty": "N/A",
+        "error": "N/A"
+      },
+      "layout": "Standard grouped list layout with surfaceSecondary cards on a surface background. Language toggle prominently placed in the first section."
+    }
+  ],
+  "images": {
+    "dashboard_hero_bg": {
+      "url": "https://images.pexels.com/photos/12306417/pexels-photo-12306417.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "dark": "https://images.pexels.com/photos/12306417/pexels-photo-12306417.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "alt": "Elegant dark blue abstract background for dashboard welcome section"
+    },
+    "empty_projects": {
+      "url": "https://images.pexels.com/photos/8947771/pexels-photo-8947771.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "dark": "https://images.pexels.com/photos/8947771/pexels-photo-8947771.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "alt": "Minimalist folder on a clean background representing empty state"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Apply iOS-Native Clean personality: Use white cards (surfaceSecondary) on a very light grey background (surface) with subtle borders and soft shadows (Tier 1).",
+    "Color Palette: Strictly adhere to the requested Deep Navy Blue (#0A2540) for primary elements, Professional Blue (#0066FF) for secondary accents, and Teal/Green (#00A389) for tertiary accents/pills.",
+    "Typography: Use Inter font throughout. Cap font weight at 500. Rely on size for hierarchy (e.g., 20px/24px for headings, 14px/16px for body).",
+    "Layout & Overcrowding: Maintain generous padding (md/lg) around content. Do not cram the 8-step wizard onto one screen; use a multi-step component with a clear top progress tracker.",
+    "Responsive Navigation: Implement Bottom Tabs for mobile phones and a Sidebar for tablet/wide screens.",
+    "Language Toggle: Ensure the Settings screen includes a prominent toggle for English / Marathi. Implement localized strings where possible, or setup the architecture for it.",
+    "Forms: Form labels must be positioned above inputs. Inputs should have surfaceTertiary backgrounds. Submit/Next buttons must be sticky at the bottom inside KeyboardAvoidingView.",
+    "DPR Wizard Structure: Implement the 8 steps logically. Ensure the 'Cost Summary' and 'Machinery List' steps use clean, easy-to-read list/table patterns."
+  ]
+}

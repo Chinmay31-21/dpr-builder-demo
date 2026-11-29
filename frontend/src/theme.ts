@@ -40,41 +40,44 @@ const light = {
   // Surfaces: backgrounds, from the screen down to small fills.
   // Each `on` key is the text and icon color for that background.
   // ---------------------------------------------------------------------------
-  surface: "#FFFFFF", // primary canvas, most of every screen
-  onSurface: "#111827", // text and icons on the canvas
-  surfaceSecondary: "#F9FAFB", // cards, sheets, list rows
-  onSurfaceSecondary: "#374151", // text and icons on cards, sheets, rows
-  surfaceTertiary: "#F3F4F6", // input backgrounds, chips, deepest nesting
-  onSurfaceTertiary: "#4B5563", // text on inputs and chips; also muted text
-  surfaceInverse: "#1F2937", // tooltips, snackbars, anything popping against the theme
-  onSurfaceInverse: "#FFFFFF", // text and icons on the inverse surface
-  muted: "#6B7280", // subdued text on surface: captions, timestamps, placeholders
+  surface: "#F8F9FA",
+  onSurface: "#111827",
+  surfaceSecondary: "#FFFFFF",
+  onSurfaceSecondary: "#111827",
+  surfaceTertiary: "#F3F4F6",
+  onSurfaceTertiary: "#374151",
+  surfaceInverse: "#111827",
+  onSurfaceInverse: "#FFFFFF",
+  muted: "#6B7280",
 
-  // ---------------------------------------------------------------------------
-  // Brand: the identity color and the fills built from it.
-  // Neutral by default; replace with the design guidelines values.
-  // ---------------------------------------------------------------------------
-  brand: "#111827", // base hue, anchor only; Primary, Secondary, Tertiary are weights of it
-  onBrand: "#FFFFFF", // text and icons placed directly on brand
-  brandPrimary: "#111827", // primary CTA, active tab indicator, selected states
-  onBrandPrimary: "#FFFFFF", // text and icons on brandPrimary
-  brandSecondary: "#E5E7EB", // secondary CTA, less prominent accents
-  onBrandSecondary: "#111827", // text and icons on brandSecondary
-  brandTertiary: "#F3F4F6", // chips, tags, badges, subtle brand moments
-  onBrandTertiary: "#111827", // text and icons on brandTertiary
+  brand: "#0A2540",
+  onBrand: "#FFFFFF",
+  brandPrimary: "#0A2540",
+  onBrandPrimary: "#FFFFFF",
+  brandSecondary: "#0066FF",
+  onBrandSecondary: "#FFFFFF",
+  brandTertiary: "#00A389",
+  onBrandTertiary: "#FFFFFF",
+  secondarySoft: "#E8F1FF",
+  tertiarySoft: "#E3F6F2",
+  warningSoft: "#FEF5E1",
+  errorSoft: "#FDECEC",
+  overlay: "rgba(10,37,64,0.72)",
+  shadow: "#0A2540",
+  brandMuted: "#9FB3C8",
 
   // ---------------------------------------------------------------------------
   // Status: semantic only, never decorative. Fill for badges, banners and
   // toasts; the `on` key is text on that fill. The plain key is also safe as
   // text on `surface`.
   // ---------------------------------------------------------------------------
-  success: "#15803D",
+  success: "#0E9F6E",
   onSuccess: "#FFFFFF",
-  warning: "#B45309",
+  warning: "#B7791F",
   onWarning: "#FFFFFF",
-  error: "#B91C1C",
+  error: "#DC2626",
   onError: "#FFFFFF",
-  info: "#1D4ED8",
+  info: "#3B82F6",
   onInfo: "#FFFFFF",
 
   // ---------------------------------------------------------------------------
@@ -86,6 +89,11 @@ const light = {
 };
 
 export type ThemeColors = typeof light;
+
+export const fonts = { regular: "Inter-400", medium: "Inter-500", semibold: "Inter-600", bold: "Inter-700" };
+export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32, xxxl: 48 };
+export const radius = { sm: 6, md: 12, lg: 20, pill: 999 };
+export const colors = light;
 
 export const defaultScheme = "light" satisfies ColorScheme;
 
