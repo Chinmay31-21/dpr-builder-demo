@@ -15,7 +15,7 @@ export function LangToggle() {
   return (
     <View style={s.lang}>
       {(["en", "mr"] as const).map((l) => (
-        <Pressable key={l} testID={`lang-toggle-${l}`} onPress={() => setPref({ lang: l })} style={[s.langBtn, prefs.lang === l && s.langOn]}>
+        <Pressable key={l} accessibilityRole="button" accessibilityState={{ selected: prefs.lang === l }} testID={`lang-toggle-${l}`} onPress={() => setPref({ lang: l })} style={[s.langBtn, prefs.lang === l && s.langOn]}>
           <Text style={[s.langText, prefs.lang === l && s.langTextOn]}>{l === "en" ? "EN" : "मर"}</Text>
         </Pressable>
       ))}
@@ -31,18 +31,18 @@ export function ScreenHeader({ title, subtitle, back, right }: { title: string; 
   const router = useRouter();
   const { setDrawer } = useApp();
   return (
-    <View style={[s.header, { paddingTop: insets.top + spacing.md }]}>
+    <View style={[s.header, { paddingTop: insets.top, minHeight: 64 + insets.top }]}>
       {back ? (
-        <Pressable testID="header-back-button" onPress={() => (router.canGoBack() ? router.back() : router.replace("/"))} style={s.hBtn}>
+        <Pressable accessibilityRole="button" accessibilityLabel="Back" testID="header-back-button" onPress={() => (router.canGoBack() ? router.back() : router.replace("/"))} style={s.hBtn}>
           <Feather name="arrow-left" size={22} color={colors.onSurface} />
         </Pressable>
       ) : !wide ? (
-        <Pressable testID="header-menu-button" onPress={() => setDrawer(true)} style={s.hBtn} accessibilityLabel="Open menu">
+        <Pressable accessibilityRole="button" testID="header-menu-button" onPress={() => setDrawer(true)} style={s.hBtn} accessibilityLabel="Open menu">
           <Feather name="menu" size={22} color={colors.onSurface} />
         </Pressable>
       ) : null}
       <View style={{ flex: 1 }}>
-        <Txt v="h2" numberOfLines={1}>{title}</Txt>
+        <Txt v="h3" numberOfLines={2}>{title}</Txt>
         {subtitle && <Txt v="small" style={{ color: colors.muted }} numberOfLines={1}>{subtitle}</Txt>}
       </View>
       {right}
@@ -52,11 +52,11 @@ export function ScreenHeader({ title, subtitle, back, right }: { title: string; 
 }
 
 const useStyles = makeStyles((c) => ({
-  header: { flexDirection: "row", alignItems: "center", gap: spacing.sm, paddingHorizontal: spacing.lg, paddingBottom: spacing.md, backgroundColor: c.surface, borderBottomWidth: 1, borderBottomColor: c.border },
-  hBtn: { width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center", marginLeft: -spacing.sm },
-  lang: { flexDirection: "row", backgroundColor: c.surfaceTertiary, borderRadius: radius.pill, padding: 3 },
-  langBtn: { paddingHorizontal: 10, height: 30, borderRadius: radius.pill, justifyContent: "center" },
-  langOn: { backgroundColor: c.surfaceSecondary, shadowColor: c.shadow, shadowOpacity: 0.08, shadowRadius: 4, elevation: 1 },
+  header: { flexDirection: "row", alignItems: "center", gap: spacing.sm, paddingHorizontal: spacing.lg,  backgroundColor: c.surface, borderBottomWidth: 1, borderBottomColor: c.border },
+  hBtn: { width: 44, height: 44, borderRadius: 8, alignItems: "center", justifyContent: "center", marginLeft: -spacing.sm },
+  lang: { flexDirection: "row", backgroundColor: c.surfaceTertiary, borderRadius: radius.md, padding: 0 },
+  langBtn: { paddingHorizontal: 10, minHeight: 44, minWidth: 40, alignItems: "center", borderRadius: 8, justifyContent: "center" },
+  langOn: { backgroundColor: c.surfaceInverse },
   langText: { fontFamily: fonts.semibold, fontSize: 12, color: c.muted },
-  langTextOn: { color: c.brandPrimary },
+  langTextOn: { color: c.onSurfaceInverse },
 }));

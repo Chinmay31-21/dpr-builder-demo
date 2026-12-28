@@ -1,13 +1,12 @@
-import Feather from "@react-native-vector-icons/feather";
 import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "expo-router";
 import React, { useState } from "react";
-import { Pressable, View } from "react-native";
+import { Pressable, useWindowDimensions, View } from "react-native";
 
 import { api, ProjectRow } from "../api";
-import { costTotals, inr, progressOf, projectLocation, projectName } from "../data";
+import { costDisplay, progressOf, projectLocation, projectName } from "../data";
 import { useApp } from "../store";
-import { radius, spacing, useTheme } from "../theme";
+import { fonts, spacing, useTheme } from "../theme";
 import { Badge, Card, ConfirmDialog, IconBtn, Txt } from "./ui";
 
 export const fmtDate = (s: string) => new Date(s).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
@@ -21,12 +20,12 @@ export function useProjectActions() {
   const actions = {
     open: (p: ProjectRow) => router.push(`/wizard/${p.id}`),
     view: (p: ProjectRow) => router.push(`/preview/${p.id}`),
-    duplicate: async (p: ProjectRow) => { await api.duplicate(p.id); refresh(); showToast(t("duplicated")); },
+    duplicate: async (p: ProjectRow) => { try { await api.duplicate(p.id); refresh(); showToast(t("duplicated")); } catch { showToast(t("loadError"), "error"); } },
     remove: (p: ProjectRow) => setPending(p),
   };
   const dialog = (
     <ConfirmDialog visible={!!pending} title={t("deleteTitle")} message={t("deleteMsg")} confirmLabel={t("delete")} onCancel={() => setPending(null)}
-      onConfirm={async () => { const p = pending!; setPending(null); await api.remove(p.id); refresh(); showToast(t("deleted")); }} />
+      onConfirm={async () => { const p = pending!; setPending(null); try { await api.remove(p.id); qc.removeQueries({ queryKey: ["project", p.id] }); refresh(); showToast(t("deleted")); } catch { showToast(t("loadError"), "error"); } }} />
   );
   return { actions, dialog };
 }
@@ -35,44 +34,32 @@ export function ProjectCard({ p, idx, actions, compact }: { p: ProjectRow; idx: 
   const { colors } = useTheme();
   const { t } = useApp();
   const d = p.data;
-  const total = costTotals(d).total;
+  const total = costDisplay(d).total;
+  const { width } = useWindowDimensions();
+  const horizontal = compact && width >= 900;
   const pr = progressOf(d);
   return (
-    <Card testID={`project-card-${idx}`} style={{ gap: spacing.md, flex: 1 }}>
-      <Pressable onPress={() => actions.open(p)} style={{ gap: spacing.sm }} testID={`project-open-${idx}`}>
-        <View style={{ flexDirection: "row", alignItems: "flex-start", gap: spacing.md }}>
-          <View style={{ width: 42, height: 42, borderRadius: 12, backgroundColor: colors.secondarySoft, alignItems: "center", justifyContent: "center" }}>
-            <Feather name={d.business?.activity === "Service" ? "briefcase" : "tool"} size={18} color={colors.brandSecondary} />
-          </View>
-          <View style={{ flex: 1, gap: 2 }}>
-            <Txt v="h3" numberOfLines={1}>{projectName(d)}</Txt>
-            <Txt v="small" style={{ color: colors.muted }} numberOfLines={1}>{t(d.business?.activity || "—")} · {projectLocation(d)}</Txt>
-          </View>
-          <Badge status={d.status} />
+    <Card testID={`project-card-${idx}`} style={{ gap: spacing.sm, flex: 1, flexDirection: horizontal ? "row" : "column", alignItems: horizontal ? "center" : "stretch", borderWidth: 0, borderBottomWidth: 1, paddingHorizontal: compact ? 0 : 15, backgroundColor: compact ? colors.surface : colors.surfaceSecondary }}>
+      <Pressable onPress={() => actions.open(p)} accessibilityRole="button" style={{ gap: spacing.sm, flex: 1, flexDirection: horizontal ? "row" : "column", alignItems: horizontal ? "center" : "stretch" }} testID={`project-open-${idx}`}>
+        <View style={{ flex: 1, gap: 5 }}>
+          <Txt v="h3">{projectName(d)}</Txt>
+          <Txt v="small" style={{ color: colors.muted }}>{t(d.business?.activity || "—")} · {projectLocation(d)}</Txt>
         </View>
-        {!compact && (
-          <View style={{ flexDirection: "row", gap: spacing.lg }}>
-            <View style={{ flex: 1 }}>
-              <Txt v="small" style={{ color: colors.muted }}>{t("totalCost")}</Txt>
-              <Txt v="label" style={{ color: colors.onSurface }}>{total ? inr(total) : "—"}</Txt>
-            </View>
-            <View style={{ flex: 1 }}>
-              <Txt v="small" style={{ color: colors.muted }}>{t("lastUpdated")}</Txt>
-              <Txt v="label" style={{ color: colors.onSurface }}>{fmtDate(p.updated_at)}</Txt>
-            </View>
-          </View>
-        )}
-        <View style={{ flexDirection: "row", alignItems: "center", gap: spacing.sm }}>
-          <View style={{ flex: 1, height: 6, borderRadius: 3, backgroundColor: colors.surfaceTertiary, overflow: "hidden" }}>
-            <View style={{ width: `${pr}%`, height: 6, backgroundColor: pr === 100 ? colors.brandTertiary : colors.brandSecondary, borderRadius: radius.pill }} />
+        <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 10, flexWrap: "wrap" }}>
+          <Badge status={d.status} />
+          <Txt v="small" style={{ fontFamily: fonts.mono, textAlign: "right" }}>{total}</Txt>
+          <Txt v="small" style={{ color: colors.muted }}>{fmtDate(p.updated_at)}</Txt>
+        </View>
+        {!compact && <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
+          <View style={{ flex: 1, height: 2, backgroundColor: colors.surfaceTertiary }}>
+            <View style={{ width: `${pr}%`, height: 2, backgroundColor: colors.brandSecondary }} />
           </View>
           <Txt v="small" style={{ color: colors.muted }}>{pr}%</Txt>
-        </View>
+        </View>}
       </Pressable>
-      <View style={{ flexDirection: "row", borderTopWidth: 1, borderTopColor: colors.divider, paddingTop: spacing.sm, alignItems: "center" }}>
-        <Pressable testID={`project-continue-${idx}`} onPress={() => actions.open(p)} style={{ flexDirection: "row", alignItems: "center", gap: 6, flex: 1, minHeight: 40 }}>
-          <Feather name="edit-3" size={16} color={colors.brandSecondary} />
-          <Txt v="label" style={{ color: colors.brandSecondary }}>{t("continueEditing")}</Txt>
+      <View style={{ flexDirection: "row",  alignItems: "center" }}>
+        <Pressable accessibilityRole="button" testID={`project-continue-${idx}`} onPress={() => actions.open(p)} style={{ flexDirection: "row", alignItems: "center", gap: 6, flex: horizontal ? undefined : 1, minHeight: 44, paddingRight: 10 }}>
+          <Txt v="label" style={{ color: colors.onSurface }}>{t("continueEditing")}</Txt>
         </Pressable>
         <IconBtn icon="eye" label={t("view")} testID={`project-view-${idx}`} onPress={() => actions.view(p)} />
         <IconBtn icon="copy" label={t("duplicate")} testID={`project-duplicate-${idx}`} onPress={() => actions.duplicate(p)} />

@@ -12,7 +12,7 @@ type Props = { options: CheckoutOptions | null; onSuccess: (r: CheckoutResult) =
 
 // Expo Go cannot load the native Razorpay SDK, so mobile runs Razorpay Standard Checkout inside a WebView.
 const html = (options: CheckoutOptions) => `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
-<script src="https://checkout.razorpay.com/v1/checkout.js"></script></head><body style="margin:0;background:#0A2540">
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script></head><body style="margin:0;background:#000000">
 <script>
 function post(m){window.ReactNativeWebView.postMessage(JSON.stringify(m));}
 window.onload=function(){
@@ -30,7 +30,7 @@ export function Checkout({ options, onSuccess, onClose }: Props) {
   const { colors } = useTheme();
   return (
     <Modal visible={!!options} animationType="slide" onRequestClose={() => onClose()}>
-      <View style={{ flex: 1, backgroundColor: colors.brandPrimary, paddingTop: insets.top, paddingBottom: insets.bottom }}>
+      <View style={{ flex: 1, backgroundColor: colors.surface, paddingTop: insets.top, paddingBottom: insets.bottom }}>
         <View style={{ alignItems: "flex-end", paddingHorizontal: 8 }}>
           <IconBtn icon="x" color={colors.onBrand} onPress={() => onClose()} testID="checkout-close-button" label="Close payment" />
         </View>

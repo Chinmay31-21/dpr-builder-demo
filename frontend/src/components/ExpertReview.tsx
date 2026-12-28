@@ -5,7 +5,7 @@ import { View } from "react-native";
 
 import { api } from "../api";
 import { useAuth } from "../auth";
-import { inr, ProjectData } from "../data";
+import { ProjectData } from "../data";
 import { useApp } from "../store";
 import { spacing, useTheme } from "../theme";
 import { Checkout, CheckoutOptions, CheckoutResult } from "./Checkout";
@@ -56,9 +56,9 @@ export function ExpertReview({ projectId, d }: { projectId: string; d: ProjectDa
 
   const paid = status.data?.paid;
   return (
-    <Card testID="expert-review-card" style={{ width: "100%", maxWidth: 760, flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: spacing.md, borderColor: paid ? colors.brandTertiary : colors.border }}>
+    <Card testID="expert-review-card" style={{ width: "100%", maxWidth: 760, flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: spacing.md, borderColor: colors.border }}>
       <View style={{ width: 44, height: 44, borderRadius: 12, backgroundColor: colors.tertiarySoft, alignItems: "center", justifyContent: "center" }}>
-        <Feather name={paid ? "check-circle" : "award"} size={20} color={colors.brandTertiary} />
+        <Feather name={paid ? "check-circle" : "award"} size={20} color={paid ? colors.success : colors.onSurface} />
       </View>
       <View style={{ flex: 1, minWidth: 200, gap: 2 }}>
         <Txt v="h3">{t("expertTitle")}</Txt>
@@ -66,11 +66,12 @@ export function ExpertReview({ projectId, d }: { projectId: string; d: ProjectDa
       </View>
       {!paid && (
         <View style={{ alignItems: "flex-end", gap: 4 }}>
-          <Txt v="h3" testID="expert-review-price">{status.data ? inr(status.data.amount / 100) : "—"}</Txt>
+          <Txt v="h3" testID="expert-review-price">{status.data ? `₹${(status.data.amount / 100).toLocaleString("en-IN")}` : "—"}</Txt>
           <Txt v="small" style={{ color: colors.muted }}>{t("oneTime")}</Txt>
         </View>
       )}
-      {!paid && <Button title={t("expertBtn")} icon="credit-card" variant="accent" small loading={busy} onPress={start} testID="expert-review-pay-button" />}
+      {!paid && <Button disabled={!status.data} title={t("expertBtn")} icon="credit-card" variant="accent" small loading={busy} onPress={start} testID="expert-review-pay-button" />}
+      {status.isError && <Button title={t("retry")} onPress={() => status.refetch()} variant="outline" />}
       <Checkout options={options} onSuccess={onSuccess} onClose={onClose} />
     </Card>
   );

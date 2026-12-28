@@ -18,7 +18,7 @@ export class ErrorBoundary extends Component<PropsWithChildren, ErrorBoundarySta
   }
 
   componentDidCatch(error: Error, info: ErrorInfo): void {
-    console.error("[ErrorBoundary] render crash:", error, info.componentStack ?? "");
+    console.error("[ErrorBoundary] render crash:", error.name, info.componentStack ?? "");
   }
 
   resetError = (): void => {
@@ -106,7 +106,7 @@ const useStyles = makeStyles((colors) => ({
   },
   button: {
     marginTop: 8,
-    backgroundColor: colors.brandPrimary,
+    backgroundColor: colors.surfaceInverse,
     borderRadius: 12,
     paddingHorizontal: 24,
     paddingVertical: 14,
@@ -116,7 +116,7 @@ const useStyles = makeStyles((colors) => ({
     opacity: 0.85,
   },
   buttonText: {
-    color: colors.onBrandPrimary,
+    color: colors.onSurfaceInverse,
     fontSize: 15,
     fontWeight: "600",
     textAlign: "center",

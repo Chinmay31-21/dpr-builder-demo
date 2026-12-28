@@ -1,6 +1,6 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "expo-router";
-import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 
 import { api } from "./api";
 import { emptyProject, ProjectData } from "./data";
@@ -81,13 +81,19 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const closeTour = () => setTour({ active: false, step: 0, done: false });
   const setRect = useCallback((id: string, r: Rect) => setRects((p) => ({ ...p, [id]: r })), []);
 
+  const creating = useRef(false);
   const createProject = async (data?: ProjectData) => {
+    if (creating.current) return;
+    creating.current = true;
     try {
       const row = await api.create(data ?? emptyProject());
+      qc.setQueryData(["project", row.id], row);
       qc.invalidateQueries({ queryKey: ["projects"] });
       router.push(`/wizard/${row.id}`);
     } catch {
       showToast(translate(prefs.lang, "loadError"), "error");
+    } finally {
+      creating.current = false;
     }
   };
 

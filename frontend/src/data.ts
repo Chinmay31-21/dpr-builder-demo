@@ -70,6 +70,33 @@ export function costTotals(d: ProjectData) {
   return { building, machinery, furniture, prelim, other, wc, total: building + machinery + furniture + prelim + other + wc };
 }
 
+// Keep an explicit zero distinct from an unentered amount.
+export function amount(value?: string) {
+  return value?.trim() ? inr(num(value)) : "—";
+}
+
+export function contribution(value?: string) {
+  const text = value?.trim();
+  if (!text) return "—";
+  return /^[0-9,]+(?:\.\d+)?$/.test(text) ? inr(num(text)) : text;
+}
+
+export function costDisplay(d: ProjectData) {
+  const c = costTotals(d);
+  const r = d.requirements || {};
+  const entered = (...values: (string | undefined)[]) => values.some(v => v?.trim());
+  const priced = (items: Item[]) => items.some(i => i.qty?.trim() && i.unitCost?.trim());
+  const values = {
+    building: entered(r.buildingCost, r.landCost) ? inr(c.building) : "—",
+    machinery: priced(d.machinery || []) ? inr(c.machinery) : "—",
+    furniture: priced(d.furniture || []) ? inr(c.furniture) : "—",
+    prelim: entered(r.prelimRegistration, r.prelimConsultancy, r.prelimTrial) ? inr(c.prelim) : "—",
+    other: entered(r.otherPreop, r.contingency) ? inr(c.other) : "—",
+    wc: entered(r.wcRawMaterial, r.wcSalary, r.wcOther) ? inr(c.wc) : "—",
+  };
+  return { ...values, total: Object.values(values).some(v => v !== "—") ? inr(c.total) : "—" };
+}
+
 export function employeeTotals(d: ProjectData) {
   const count = (d.employees || []).reduce((s, e) => s + num(e.count), 0);
   const monthly = (d.employees || []).reduce((s, e) => s + num(e.count) * num(e.salary), 0);

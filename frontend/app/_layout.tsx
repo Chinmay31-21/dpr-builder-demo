@@ -28,7 +28,7 @@ function ToastView() {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   if (!toast) return null;
-  const bg = toast.tone === "error" ? colors.error : toast.tone === "info" ? colors.surfaceInverse : colors.brandTertiary;
+  const bg = toast.tone === "error" ? colors.error : toast.tone === "info" ? colors.surfaceInverse : colors.success;
   return (
     <Animated.View entering={FadeInUp} exiting={FadeOutUp} pointerEvents="none" testID="toast"
       style={[styles.toast, { top: insets.top + spacing.sm, backgroundColor: bg }]}>
@@ -76,7 +76,7 @@ export default function RootLayout() {
           <KeyboardProvider>
             <AuthProvider>
               <AppProvider>
-                <StatusBar style="dark" />
+                <StatusBar style="light" />
                 {loaded || error ? <Gate /> : null}
                 <ToastView />
               </AppProvider>
@@ -89,6 +89,6 @@ export default function RootLayout() {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1 },
+  root: { flex: 1, backgroundColor: "#000000" },
   toast: { position: "absolute", left: spacing.lg, right: spacing.lg, maxWidth: 520, alignSelf: "center", flexDirection: "row", alignItems: "center", gap: spacing.sm, padding: spacing.md, borderRadius: radius.md },
 });

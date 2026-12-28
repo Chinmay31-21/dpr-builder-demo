@@ -2,7 +2,7 @@ import Feather from "@react-native-vector-icons/feather";
 import { Redirect, Tabs } from "expo-router";
 import { NativeTabs } from "expo-router/native-tabs";
 import React from "react";
-import { Platform, View } from "react-native";
+import { ColorValue, Platform, View } from "react-native";
 
 import { Sidebar } from "@/src/components/Sidebar";
 import { useIsWide, usesNativeTabs } from "@/src/navigation";
@@ -18,7 +18,7 @@ export default function TabLayout() {
 
   if (usesNativeTabs && !wide) {
     return (
-      <NativeTabs tintColor={colors.brandPrimary}>
+      <NativeTabs tintColor={colors.onSurface} backgroundColor={colors.surface}>
         <NativeTabs.Trigger name="index">
           <NativeTabs.Trigger.Icon sf="house.fill" />
           <NativeTabs.Trigger.Label>{t("nav.dashboard")}</NativeTabs.Trigger.Label>
@@ -40,14 +40,15 @@ export default function TabLayout() {
   }
 
   const icon = (name: any) => {
-    const TabIcon = ({ color }: { color: string }) => <Feather name={name} size={22} color={color} />;
+    const TabIcon = ({ color }: { color: ColorValue }) => <Feather name={name} size={22} color={color ?? colors.muted} />;
     return TabIcon;
   };
   const tabs = (
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: colors.brandPrimary,
+        sceneStyle: { backgroundColor: colors.surface },
+        tabBarActiveTintColor: colors.onSurface,
         tabBarInactiveTintColor: colors.muted,
         tabBarStyle: wide
           ? { display: "none" }

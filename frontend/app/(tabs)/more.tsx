@@ -35,7 +35,7 @@ export default function More() {
           {user?.picture ? (
             <Image source={{ uri: user.picture }} style={{ width: 52, height: 52, borderRadius: 26 }} />
           ) : (
-            <View style={{ width: 52, height: 52, borderRadius: 26, backgroundColor: colors.brandSecondary, alignItems: "center", justifyContent: "center" }}>
+            <View style={{ width: 52, height: 52, borderRadius: 26, backgroundColor: colors.surfaceTertiary, alignItems: "center", justifyContent: "center" }}>
               <Feather name="user" size={22} color={colors.onBrandSecondary} />
             </View>
           )}
@@ -46,13 +46,13 @@ export default function More() {
         </Card>
         <Card style={{ padding: 0, overflow: "hidden" }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: spacing.md, padding: spacing.lg, borderBottomWidth: 1, borderBottomColor: colors.divider }}>
-            <Feather name="globe" size={20} color={colors.brandSecondary} />
+            <Feather name="globe" size={20} color={colors.surfaceTertiary} />
             <Txt v="label" style={{ flex: 1, color: colors.onSurface }}>{t("language")}</Txt>
             <LangToggle />
           </View>
           {items.map(([k, icon, fn, id], i) => (
             <Pressable key={k} testID={id} onPress={fn} style={({ pressed }) => [{ flexDirection: "row", alignItems: "center", gap: spacing.md, padding: spacing.lg, minHeight: 56, borderBottomWidth: i < items.length - 1 ? 1 : 0, borderBottomColor: colors.divider }, pressed && { backgroundColor: colors.surfaceTertiary }]}>
-              <Feather name={icon} size={20} color={k === "nav.logout" ? colors.error : colors.brandSecondary} />
+              <Feather name={icon} size={20} color={k === "nav.logout" ? colors.error : colors.onSurfaceTertiary} />
               <Txt v="label" style={{ flex: 1, color: k === "nav.logout" ? colors.error : colors.onSurface }}>{t(k)}</Txt>
               <Feather name="chevron-right" size={18} color={colors.muted} />
             </Pressable>

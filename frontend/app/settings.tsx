@@ -20,7 +20,7 @@ function Toggle({ label, value, onChange, testID }: { label: string; value: bool
   return (
     <View style={{ flexDirection: "row", alignItems: "center", minHeight: 48, gap: spacing.md }}>
       <Txt style={{ flex: 1 }}>{label}</Txt>
-      <Switch testID={testID} value={value} onValueChange={onChange} trackColor={{ true: colors.brandTertiary, false: colors.borderStrong }} thumbColor={colors.surfaceSecondary} />
+      <Switch testID={testID} value={value} onValueChange={onChange} trackColor={{ true: colors.onSurface, false: colors.borderStrong }} thumbColor={colors.surfaceTertiary} />
     </View>
   );
 }

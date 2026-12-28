@@ -39,8 +39,8 @@ function Accordion({ item, idx, prefix }: { item: Topic; idx: number; prefix: st
   return (
     <Pressable testID={`${prefix}-${idx}`} onPress={() => setOpen(!open)} style={s.acc}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: spacing.md }}>
-        <View style={s.accIcon}><Feather name={item.icon} size={18} color={colors.brandSecondary} /></View>
-        <Txt v="h3" style={{ flex: 1, fontSize: 15 }}>{title}</Txt>
+        <View style={s.accIcon}><Feather name={item.icon} size={18} color={colors.onSurfaceTertiary} /></View>
+        <Txt v="h3" style={{ flex: 1, fontSize: 16 }}>{title}</Txt>
         <Feather name={open ? "chevron-up" : "chevron-down"} size={20} color={colors.muted} />
       </View>
       {open && <Txt style={{ color: colors.onSurfaceTertiary, marginTop: spacing.md, lineHeight: 22 }} testID={`${prefix}-${idx}-body`}>{body}</Txt>}
@@ -72,7 +72,7 @@ function AskAi() {
   return (
     <Card style={{ gap: spacing.md }} testID="ask-ai-card">
       <View style={{ flexDirection: "row", alignItems: "center", gap: spacing.md }}>
-        <View style={[s.accIcon, { backgroundColor: colors.tertiarySoft }]}><Feather name="zap" size={18} color={colors.brandTertiary} /></View>
+        <View style={[s.accIcon, { backgroundColor: colors.tertiarySoft }]}><Feather name="zap" size={18} color={colors.onSurfaceTertiary} /></View>
         <View style={{ flex: 1 }}>
           <Txt v="h3">{t("askAi")}</Txt>
           <Txt v="small" style={{ color: colors.muted }}>{t("askAiSub")}</Txt>
@@ -111,7 +111,7 @@ export default function Help() {
         <KeyboardAwareScrollView bottomOffset={24} keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: spacing.lg, paddingBottom: insets.bottom + spacing.xl }}>
           <View style={{ width: "100%", maxWidth: 860, alignSelf: "center", gap: spacing.lg }}>
             <View style={s.tourCard} testID="help-tour-card">
-              <Feather name="compass" size={28} color={colors.brandTertiary} />
+              <Feather name="compass" size={28} color={colors.onSurfaceTertiary} />
               <View style={{ flex: 1, minWidth: 200, gap: 4 }}>
                 <Txt v="h3" style={{ color: colors.onBrand }}>{t("quickTitle")}</Txt>
                 <Txt v="small" style={{ color: colors.brandMuted }}>{t("t2d")}</Txt>
@@ -139,8 +139,8 @@ export default function Help() {
 
 const useStyles = makeStyles((c) => ({
   tourCard: { backgroundColor: c.brandPrimary, borderRadius: radius.lg, padding: spacing.xl, flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: spacing.lg },
-  acc: { backgroundColor: c.surfaceSecondary, borderRadius: radius.md, padding: spacing.lg, borderWidth: 1, borderColor: c.border },
+  acc: { backgroundColor: c.surfaceSecondary, borderRadius: 0, padding: spacing.lg, borderWidth: 1, borderColor: c.border },
   accIcon: { width: 38, height: 38, borderRadius: 11, backgroundColor: c.secondarySoft, alignItems: "center", justifyContent: "center" },
-  input: { flex: 1, minHeight: 44, borderWidth: 1, borderColor: c.border, borderRadius: radius.md, paddingHorizontal: 14, fontFamily: fonts.regular, fontSize: 15, color: c.onSurface, backgroundColor: c.surfaceSecondary },
-  answer: { backgroundColor: c.surface, borderRadius: radius.md, padding: spacing.md, borderLeftWidth: 3, borderLeftColor: c.brandTertiary },
+  input: { flex: 1, minHeight: 44, borderWidth: 1, borderColor: c.borderStrong, borderRadius: radius.md, paddingHorizontal: 14, fontFamily: fonts.regular, fontSize: 16, color: c.onSurface, backgroundColor: c.surfaceSecondary },
+  answer: { backgroundColor: c.surface, borderRadius: radius.md, padding: spacing.md, borderLeftWidth: 3, borderLeftColor: c.borderStrong },
 }));

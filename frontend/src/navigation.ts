@@ -4,5 +4,5 @@ export const usesNativeTabs = Platform.OS === "ios" && parseInt(String(Platform.
 
 export function useIsWide() {
   const { width } = useWindowDimensions();
-  return width >= 900;
+  return width >= 1000;
 }

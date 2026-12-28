@@ -1,11 +1,10 @@
-import Feather from "@react-native-vector-icons/feather";
 import React, { useState } from "react";
-import { ScrollView, View } from "react-native";
+import { ScrollView, useWindowDimensions, View } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 
-import { Item, uid } from "../data";
+import { amount, Item, uid } from "../data";
 import { useApp } from "../store";
-import { radius, spacing, useTheme } from "../theme";
+import { fonts, spacing, useTheme } from "../theme";
 import { Button, ChipSelect, Field, IconBtn, Sheet, Txt } from "./ui";
 
 export type FieldDef = { key: string; label: string; numeric?: boolean; multiline?: boolean; required?: boolean; tip?: string; options?: string[] };
@@ -18,6 +17,9 @@ type Props = {
 export function ListEditor({ items, onChange, fields, addLabel, sheetTitle, summary, meta, testID, icon, defaults = {} }: Props) {
   const { colors } = useTheme();
   const { t } = useApp();
+  const { width } = useWindowDimensions();
+  const table = width >= 1000;
+  const columns = fields.filter(f => f.numeric).slice(0, 2);
   const [form, setForm] = useState<Item | null>(null);
   const [err, setErr] = useState<string | null>(null);
 
@@ -32,15 +34,24 @@ export function ListEditor({ items, onChange, fields, addLabel, sheetTitle, summ
   return (
     <View style={{ gap: spacing.sm }} testID={testID}>
       {items.length === 0 && <Txt v="small" style={{ color: colors.muted }}>{t("noItems")}</Txt>}
+      {table && items.length > 0 && (
+        <View style={{ flexDirection: "row", paddingVertical: 10, gap: 10, borderBottomWidth: 1, borderColor: colors.divider }}>
+          <Txt v="small" style={{ flex: 1, color: colors.muted }}>{fields[0].label}</Txt>
+          {columns.map(f => (
+            <Txt key={f.key} v="small" style={{ width: 120, textAlign: "right", color: colors.muted }}>{f.label}</Txt>
+          ))}
+          <View style={{ width: 88 }} />
+        </View>
+      )}
       {items.map((it, idx) => (
-        <View key={it.id} testID={`${testID}-item-${idx}`} style={{ flexDirection: "row", alignItems: "center", gap: spacing.md, padding: spacing.md, borderRadius: radius.md, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border }}>
-          <View style={{ width: 36, height: 36, borderRadius: 10, backgroundColor: colors.tertiarySoft, alignItems: "center", justifyContent: "center" }}>
-            <Feather name={icon} size={16} color={colors.brandTertiary} />
-          </View>
+        <View key={it.id} testID={`${testID}-item-${idx}`} style={{ flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: 10, borderBottomWidth: 1, borderColor: colors.divider }}>
           <View style={{ flex: 1 }}>
-            <Txt v="label" style={{ color: colors.onSurface }} numberOfLines={1}>{summary(it)}</Txt>
-            {meta && <Txt v="small" style={{ color: colors.muted }} numberOfLines={1}>{meta(it)}</Txt>}
+            <Txt v="label" style={{ color: colors.onSurface }}>{summary(it)}</Txt>
+            {meta && <Txt v="small" style={{ color: colors.muted }}>{meta(it)}</Txt>}
           </View>
+          {table && columns.map(f => (
+            <Txt key={f.key} style={{ width: 120, textAlign: "right", fontFamily: fonts.mono }}>{f.label.includes("₹") ? amount(it[f.key]) : it[f.key] || "—"}</Txt>
+          ))}
           <IconBtn icon="edit-3" testID={`${testID}-edit-${idx}`} label={t("edit")} onPress={() => { setErr(null); setForm({ ...it }); }} />
           <IconBtn icon="trash-2" testID={`${testID}-remove-${idx}`} label={t("remove")} color={colors.error} onPress={() => onChange(items.filter((x) => x.id !== it.id))} />
         </View>
@@ -66,12 +77,12 @@ export function ListEditor({ items, onChange, fields, addLabel, sheetTitle, summ
 export function SimpleTable({ head, rows, testID }: { head: string[]; rows: string[][]; testID?: string }) {
   const { colors } = useTheme();
   return (
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} testID={testID}>
-      <View style={{ minWidth: "100%", borderWidth: 1, borderColor: colors.border, borderRadius: radius.sm, overflow: "hidden" }}>
+    <ScrollView horizontal showsHorizontalScrollIndicator={true} testID={testID}>
+      <View style={{ minWidth: "100%", borderWidth: 1, borderColor: colors.border,  overflow: "hidden" }}>
         {[head, ...rows].map((r, i) => (
           <View key={i} style={{ flexDirection: "row", backgroundColor: i === 0 ? colors.surfaceTertiary : i % 2 ? colors.surfaceSecondary : colors.surface }}>
             {r.map((c, j) => (
-              <Txt key={j} v="small" style={{ width: j === 0 ? 150 : 110, padding: 8, fontFamily: i === 0 ? "Inter-600" : "Inter-400" }}>{c}</Txt>
+              <Txt key={j} v="small" style={{ width: j === 0 ? 150 : 110, padding: 8, fontFamily: i === 0 ? fonts.semibold : j ? fonts.mono : fonts.regular, textAlign: j ? "right" : "left" }}>{c}</Txt>
             ))}
           </View>
         ))}
